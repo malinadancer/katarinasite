@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Katarina Fainveits</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Верхняя строка: анонс выставки (как в референсе) -->
+<div class="bar" data-i18n="bar"></div>
+
+<!-- ШАПКА -->
+<header class="head"><div class="head-in">
+  <a class="logo" href="#home" aria-label="Katarina"><img src="img/logo.jpg" alt=""></a>
+  <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  <nav class="nav" id="nav">
+    <a href="#series" data-i18n="nav_series"></a>
+    <a href="#catalog" data-series="all" data-i18n="nav_catalog"></a>
+    <a href="#prints" data-i18n="nav_prints"></a>
+    <a href="#about" data-i18n="nav_about"></a>
+  </nav>
+  <div class="tools">
+    <span class="sw" data-group="lang"><button data-v="ru">RU</button><button data-v="en">EN</button></span>
+    <span class="sw" data-group="cur"><button data-v="RUB">RUB</button><button data-v="EUR">EUR</button><button data-v="USD">USD</button></span>
+  </div>
+</div></header>
+
+<main>
+<!-- ============ ГЛАВНАЯ ============ -->
+<section class="view" id="v-home">
+
+  <!-- Hero: одна работа на весь экран, слайдер 1–6 -->
+  <div class="hero">
+    <div class="hero-art" id="heroArt"></div>
+    <div class="hero-text">
+      <div class="meta" id="heroMeta"></div>
+      <a class="btn" id="heroBtn" href="#" data-series="all"></a>
+    </div>
+    <div class="pager">
+      <button id="hPrev" aria-label="Prev">←</button>
+      <span id="hNums"></span>
+      <button id="hNext" aria-label="Next">→</button>
+    </div>
+  </div>
+
+  <!-- Блок 1: серия 1 -->
+  <!-- Все серии: карусели собираются в main.js -->
+  <div id="seriesList"></div>
+
+  <!-- Не только оригиналы: заметный вход в «Репродукции и продукты» -->
+  <section class="pband">
+    <div class="pband-txt"><h2 data-i18n="band_h"></h2><p data-i18n="band_p"></p><a class="btn" href="#prints" data-i18n="band_cta"></a></div>
+    <div class="pband-ph" id="bandPh"></div>
+  </section>
+
+  <!-- Блок 4: развилка -->
+  <section class="fork">
+    <a class="tile" href="#prints"><h3 data-i18n="t1"></h3><p data-i18n="t1d"></p></a>
+    <a class="tile" href="#collab"><h3 data-i18n="t2"></h3><p data-i18n="t2d"></p></a>
+  </section>
+
+  <!-- Знаковая фраза внизу главной -->
+  <section class="statement">
+    <h2><span class="m1" data-i18n="m1"></span> <span data-i18n="m2"></span></h2>
+    <p class="sig">— Katarina</p>
+  </section>
+</section>
+
+<!-- ============ КАТАЛОГ ============ -->
+<section class="view" id="v-catalog" hidden>
+  <h2 class="pt" id="catTitle"></h2>
+  <div class="filters"><span class="sw" id="fSeries"></span></div>
+  <div class="cat" id="gAll"></div>
+  <!-- Блок о художнице: внизу каталога, без кнопки -->
+  <section class="statement">
+    <h2><span class="m1" data-i18n="m1"></span> <span data-i18n="m2"></span></h2>
+    <p class="sig">— Katarina</p>
+  </section>
+</section>
+
+<!-- ============ РЕПРОДУКЦИИ И ПРОДУКТЫ ============ -->
+<section class="view" id="v-prints" hidden>
+  <h2 class="pt" data-i18n="nav_prints"></h2>
+  <p class="plead" data-i18n="pr_lead"></p>
+  <div class="about">
+    <section class="ab full" id="prints-a">
+      <div class="abh"><h3 data-i18n="pr_a_h"></h3><p data-i18n="pr_a_p"></p></div>
+      <div class="cards3 fmt" id="fmtCards"></div>
+      <h4 class="glabel" data-i18n="pr_g_h"></h4>
+      <div class="tw"><div class="track gal" id="canvasGal"></div><button class="tnav l" data-tnav="-1" aria-label="Previous">←</button><button class="tnav r" data-tnav="1" aria-label="Next">→</button></div>
+      <ul class="notes"><li data-i18n="pr_n1"></li><li data-i18n="pr_n2"></li><li data-i18n="pr_n3"></li></ul>
+      <div><a class="btn ghost" href="#catalog" data-series="all" data-i18n="go"></a></div>
+    </section>
+    <section class="ab full" id="prints-b">
+      <div class="abh"><h3 data-i18n="pr_b_h"></h3></div>
+      <div class="cards3" id="prodCards"></div>
+      <p class="note" data-i18n="pr_b_note"></p>
+    </section>
+    <section class="ab full" id="collab">
+      <div class="abh"><h3 data-i18n="pr_c_h"></h3></div>
+      <div class="prose lead"><p data-i18n="pr_c_p1"></p><p data-i18n="pr_c_p2"></p></div>
+      <div><button class="btn" data-stub="write" data-i18n="pr_cta"></button><p class="alt" id="collabAlt"></p></div>
+    </section>
+  </div>
+  <section class="statement">
+    <h2><span class="m1" data-i18n="m1"></span> <span data-i18n="m2"></span></h2>
+    <p class="sig">— Katarina</p>
+  </section>
+</section>
+
+<!-- ============ ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ ============ -->
+<section class="view" id="v-doc" hidden>
+  <h2 class="pt" id="docTitle"></h2>
+  <div class="about"><div class="ab full"><div class="prose" id="docText"></div></div></div>
+</section>
+
+<!-- ============ О ХУДОЖНИКЕ ============ -->
+<section class="view" id="v-about" hidden>
+  <h2 class="pt" data-i18n="nav_about"></h2>
+  <div class="about">
+    <section class="ab"><h3 data-i18n="bio_h"></h3><div class="prose" id="bioText"></div></section>
+    <section class="ab"><h3 data-i18n="st_h"></h3><div class="prose lead" id="stText"></div></section>
+    <section class="ab"><h3 data-i18n="ex_h"></h3><ul class="ex" id="exList"></ul></section>
+  </div>
+  <section class="statement">
+    <h2><span class="m1" data-i18n="m1"></span> <span data-i18n="m2"></span></h2>
+    <p class="sig">— Katarina</p>
+  </section>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <span class="copy">© 2026 Katarina Fainveits</span>
+    <nav class="foot-nav" id="footNav"></nav>
+  </div>
+</footer>
+
+<!-- Cookie-баннер: показывается только когда подключена Яндекс Метрика -->
+<div class="cookie" id="cookie" role="dialog" aria-label="Cookies" hidden>
+  <p data-i18n="ck_p"></p>
+  <div class="ck-act"><button class="btn ghost" data-ck="no" data-i18n="ck_no"></button><button class="btn" data-ck="yes" data-i18n="ck_yes"></button></div>
+  <a href="#cookies" data-i18n="cookies_t"></a>
+</div>
+
+<!-- Модальное окно -->
+<div class="overlay" id="modal" hidden><div class="box" role="dialog" aria-modal="true"><button class="x" aria-label="Close">×</button><div id="modalBody"></div></div></div>
+
+<!-- Лайтбокс -->
+<div class="overlay dark" id="lb" hidden>
+  <button class="x" aria-label="Close">×</button>
+  <button class="lbn l" aria-label="Prev">←</button>
+  <figure><div id="lbArt"></div><figcaption id="lbCap"></figcaption></figure>
+  <button class="lbn r" aria-label="Next">→</button>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>
