@@ -27,7 +27,7 @@ const W = [
  {"id": 23, "t": "Ray of Light", "s": "WBL", "y": 2026, "z": "70×50", "p": 900, "m": "Acrylic on canvas", "a": 0.7039, "src": "img/ray_of_light.jpg"},
  {"id": 24, "t": "Red Pines (The Last Session at Summer Camp)", "s": "", "y": 2026, "z": "70×50", "p": 2500, "m": "Acrylic on canvas and cardboard", "a": 0.6992, "src": "img/red_pines.jpg"},
  {"id": 25, "t": "Thank You, Yves!", "s": "", "y": 2026, "z": "50×40", "p": 300, "m": "Gouache on canvas", "a": 0.807, "src": "img/thank_you__yves_.jpg"},
- {"id": 26, "t": "Flock", "s": "WIT", "y": 2026, "z": "100×100", "p": 0, "m": "Gouache, tempera on canvas", "a": 1.0023, "src": "img/flock.jpg", "sold": 1, "pr": 1, "tx": {"en": "Birds burst upward.\nPetals settle in silence.\nHeld in one gaze.", "ru": "Птицы резко взмыли.\nЛепестки беззвучно оседают.\nВ одном взгляде."}},
+ {"id": 26, "t": "Flock", "s": "WIT", "y": 2026, "z": "100×100", "p": 0, "m": "Gouache, tempera on canvas", "a": 1.0023, "src": "img/flock.jpg", "sold": 1, "pr": 1, "tx": {"en": "Birds suddenly take flight.\nPetals settle silently.\nIn a single glance.", "ru": "Птицы резко взмыли.\nЛепестки беззвучно оседают.\nВ одном взгляде."}},
  {"id": 27, "t": "Horizon 2", "s": "", "y": 2026, "z": "25×70", "p": 1000, "m": "Acrylic on canvas", "a": 2.87, "src": "img/horizon_2.jpg"},
  {"id": 28, "t": "The Other Side", "s": "", "y": 2026, "z": "100×70", "p": 1700, "m": "Acrylic on canvas", "a": 0.7023, "src": "img/the_other_side.jpg"},
  {"id": 29, "t": "Clacking", "s": "FF", "y": 2026, "z": "40×30", "p": 1700, "m": "Acrylic on canvas and cardboard", "a": 0.7188, "src": "img/clacking.jpg"},
@@ -45,12 +45,13 @@ const METRIKA_ID = null;                         // номер счётчика 
 const CONTACTS = {   // прямые ссылки для связи; пустые поля на сайте не показываются
   instagram:"https://www.instagram.com/katarinas_art_space/",
   whatsapp:"",   // номер в международном формате без + и пробелов, например "37120000000"
-  telegram:"",   // имя пользователя без @
+  telegram:"KatarinaFainveits",   // имя пользователя без @
   other:[]       // например [{label:"Facebook", url:"https://..."}]
 };
 function msgLinks(text){
-  const L = [["WhatsApp", CONTACTS.whatsapp ? `https://wa.me/${CONTACTS.whatsapp}?text=${encodeURIComponent(text||"")}` : null],
-             ["Telegram", CONTACTS.telegram ? `https://t.me/${CONTACTS.telegram}` : null]];
+  const L = [];
+  if(CONTACTS.whatsapp) L.push(["WhatsApp",`https://wa.me/${CONTACTS.whatsapp}?text=${encodeURIComponent(text||"")}`]);   // WhatsApp не используется (оставлено на случай, если появится номер)
+  L.push(["Telegram", CONTACTS.telegram ? `https://t.me/${CONTACTS.telegram}` : null]);
   (CONTACTS.other||[]).forEach(o=>L.push([o.label,o.url]));
   return L;
 }
@@ -71,11 +72,10 @@ const EXT = {fair:{en:"Art Fair",ru:"Арт-ярмарка"},solo:{en:"Solo Exhi
 const AB = {
 en:{bio:["Katarina Fainveits was born in Leningrad in 1979. Throughout her life, she has explored different artistic practices, including drawing, sculpture, woodcarving, photography, literature, digital art and painting. Her artistic journey has never been linear or confined to a single material or form of expression.",
 "Alongside her artistic practice, Fainveits studied the history of world culture and art history. For many years, she visited museums, exhibitions and architectural monuments with professional art historians. Art has remained a constant part of her life — as a practice, a field of study and a way of understanding the world.",
-"Currently based in Latvia, she focuses primarily on painting while continuing to explore photography and remaining open to other forms of artistic expression. Her works have been presented at exhibitions and international art fairs in Latvia, Israel, France and the United Arab Emirates.",
+"Currently based in Latvia, she focuses primarily on painting. Her works have been presented at exhibitions and international art fairs in Latvia, Israel, France and the United Arab Emirates.",
 "Over the course of her life, Fainveits moved 17 times. With each move, she owned fewer physical things: printed books gave way to digital ones, and traditional art materials to digital drawing. Digital art became an important part of her practice, extending beyond the screen through works printed on clothing, bags, mugs, canvas and ceramic tiles.",
 "Later, with the loss of her accustomed physical freedom, the opposite happened. Rather than moving entirely into digital space, she felt the need to work with her hands again — returning to canvas, paint, the physical presence of material, the resistance of the surface and gesture.",
-"This return to painting led to the series Under the Condition and marked the beginning of a new chapter in her artistic journey. Within the first year, she created 35 paintings.",
-"Her practice has since expanded beyond the initial series, exploring personal mythology, memories, imagined worlds and the coexistence of different states and meanings. Rather than developing a single recognisable style, Fainveits continues to explore the many possibilities of artistic expression, allowing each work to find its own form."],
+"This return to painting led to the series Under the Condition and marked the beginning of a new chapter in her artistic journey. Within the first year, she created 35 paintings."],
 st:["I explore the many facets of the world through art. My works hold more than one meaning, and I allow each idea to determine its own visual language. I trust intuition and the creative process, leaving room for the unexpected.",
 "I do not offer definitive answers. I create a space where viewers can discover their own stories, memories and reflections.",
 "Throughout my artistic journey, I have explored different forms of expression, including painting, photography, sculpture and digital art. Painting is currently at the centre of my practice, but I remain open to other mediums, both familiar and yet to be explored.",
@@ -84,11 +84,10 @@ st:["I explore the many facets of the world through art. My works hold more than
 "I welcome interpretations that differ from my own. Through the viewer’s experiences and associations, an artwork acquires new layers of meaning. The viewer becomes a co-creator, and the artwork continues to evolve beyond the moment of its creation."]},
 ru:{bio:["Катарина Файнвейц родилась в Ленинграде в 1979 году. На протяжении жизни она обращалась к разным художественным практикам: рисунку, скульптуре, резьбе по дереву, фотографии, литературе, цифровому искусству и живописи. Её творческий путь никогда не был линейным и не ограничивался одним материалом или формой выражения.",
 "Параллельно с художественной практикой Файнвейц изучала историю мировой культуры и историю искусства. Многие годы она посещала музеи, выставки и памятники архитектуры вместе с профессиональными искусствоведами. Искусство всегда оставалось постоянной частью её жизни — как практика, как предмет изучения и как способ понимать мир.",
-"Сейчас она живёт в Латвии и в основном работает с живописью, продолжая исследовать фотографию и оставаясь открытой другим формам художественного высказывания. Её работы были представлены на выставках и международных арт-ярмарках в Латвии, Израиле, Франции и Объединённых Арабских Эмиратах.",
+"Сейчас она живёт в Латвии и в основном работает с живописью. Её работы были представлены на выставках и международных арт-ярмарках в Латвии, Израиле, Франции и Объединённых Арабских Эмиратах.",
 "За свою жизнь Файнвейц переезжала 17 раз. С каждым переездом вещей становилось всё меньше: печатные книги уступали место электронным, а традиционные художественные материалы — цифровому рисунку. Цифровое искусство стало важной частью её практики и вышло за пределы экрана — в работы, напечатанные на одежде, сумках, кружках, холсте и керамической плитке.",
 "Позже, когда привычная физическая свобода была утрачена, произошло обратное. Вместо того чтобы окончательно уйти в цифровое пространство, она почувствовала потребность снова работать руками — вернуться к холсту, краске, физическому присутствию материала, сопротивлению поверхности и жесту.",
-"Это возвращение к живописи привело к серии «Условие» (Under the Condition) и стало началом нового этапа её творческого пути. За первый год она создала 35 картин.",
-"С тех пор её практика вышла за рамки первой серии: она исследует личную мифологию, воспоминания, воображаемые миры и сосуществование разных состояний и смыслов. Не стремясь выработать единый узнаваемый стиль, Файнвейц продолжает изучать множество возможностей художественного выражения, позволяя каждой работе найти собственную форму."],
+"Это возвращение к живописи привело к серии «Условие» (Under the Condition) и стало началом нового этапа её творческого пути. За первый год она создала 35 картин."],
 st:["Я исследую многогранность мира через искусство. В моих работах больше одного смысла, и я позволяю каждой идее самой определять свой визуальный язык. Я доверяю интуиции и творческому процессу, оставляя место для неожиданного.",
 "Я не даю готовых ответов. Я создаю пространство, где зритель находит свои собственные истории, воспоминания и размышления.",
 "На своём творческом пути я обращалась к разным формам выражения: живописи, фотографии, скульптуре и цифровому искусству. Сейчас в центре моей практики живопись, но я остаюсь открытой другим медиумам — как знакомым, так и ещё не освоенным.",
@@ -124,13 +123,13 @@ cookies:{en:[
 ["Strictly necessary","Your cookie choice is stored in your browser’s local storage (key: “consent”). It does not need consent."],
 ["Analytics (only after “Accept”)","Yandex Metrica sets cookies such as _ym_uid, _ym_d and _ym_isad (and may set others) to recognise a visitor, count visits and see how pages are used. They typically last up to one year."],
 ["Managing your choice","Use “Cookie settings” in the footer (shown when analytics is enabled) to accept or decline, or delete cookies in your browser settings. Declining does not limit access to the site."],
-["Third-party links","Links to Instagram, WhatsApp, Telegram and other services leave this site; their own policies apply."]],
+["Third-party links","Links to Instagram, Telegram and other services leave this site; their own policies apply."]],
 ru:[
 ["Что мы используем","На сайте используется минимум cookie. Рекламные cookie и cookie социальных сетей мы не используем."],
 ["Строго необходимые","Ваш выбор по cookie хранится в локальном хранилище браузера (ключ «consent»). Для этого согласие не требуется."],
 ["Аналитика (только после «Принять»)","Яндекс Метрика устанавливает cookie, такие как _ym_uid, _ym_d и _ym_isad (возможны и другие), чтобы распознавать посетителя, считать визиты и понимать, как используются страницы. Обычно они хранятся до одного года."],
 ["Как управлять выбором","Нажмите «Настройки cookie» внизу сайта (появляется, когда включена аналитика), чтобы принять или отклонить, либо удалите cookie в настройках браузера. Отказ не ограничивает доступ к сайту."],
-["Ссылки на сторонние сервисы","Ссылки на Instagram, WhatsApp, Telegram и другие сервисы ведут за пределы сайта; там действуют их собственные правила."]]},
+["Ссылки на сторонние сервисы","Ссылки на Instagram, Telegram и другие сервисы ведут за пределы сайта; там действуют их собственные правила."]]},
 terms:{en:[
 ["Acceptance","By using this website you agree to these terms. If you do not agree, please do not use the site."],
 ["What this site is","This is the portfolio website of the artist {name}. It is not an online store. Prices marked “from” are indicative; purchase of originals, prints and products, production and collaboration are agreed individually and directly with the artist. Information on the site is not a binding offer."],
@@ -242,9 +241,17 @@ function renderHero(){
 }
 // Карусель серии + последняя плитка «Далее» → каталог только этой серии
 const SN  = {UTC:"Under the Condition",FF:"Following Form",WBL:"What Becomes Light?",AO:"At Once",WIT:"Witness",COS:"Cosmos"};
-const SNR = {UTC:"Условие",FF:"Following Form",WBL:"What Becomes Light?",AO:"Одновременно",WIT:"Свидетель",COS:"Космос"};
+const SNR = {UTC:"Условие",FF:"Следуя форме",WBL:"Что становится светом?",AO:"Одновременно",WIT:"Свидетель",COS:"Космос"};
 const sn = k => S.lang==="ru" ? SNR[k] : SN[k];          // названия серий: на русском — только в RU-версии
 const TNAV = `<button class="tnav l" data-tnav="-1" aria-label="Previous">←</button><button class="tnav r" data-tnav="1" aria-label="Next">→</button>`;
+const SDESC = {   // описания серий (показываются на странице серии в каталоге)
+UTC:{ru:"Серия работ, созданных в период лечения, когда физическое состояние определяло возможности художественного высказывания. Каждая картина отражает отдельное состояние, а вместе они образуют исследование того, как обстоятельства жизни влияют на форму, цвет и жест.",en:"A series of works created during a period of medical treatment, when physical condition shaped the possibilities of artistic expression. Each painting reflects a distinct state, while together they explore how life circumstances influence form, colour and gesture."},
+FF:{ru:"Серия исследует природу следа, способы его возникновения и превращения в живописную композицию. Четыре работы, объединённые в два диптиха, раскрывают взаимосвязь материала, поверхности, инструмента и действия художника.",en:"The series explores the nature of the mark, how it emerges and how it transforms into a pictorial composition. Four works, arranged into two diptychs, reveal the interplay between material, surface, tool and artistic gesture."},
+WIT:{ru:"Диптих исследует одновременность различных, порой противоположных состояний жизни. Движение и покой, тревога и тепло, звук и тишина существуют одновременно, а зритель становится свидетелем их сосуществования.",en:"The diptych explores the simultaneity of different, sometimes opposing states of life. Movement and stillness, anxiety and warmth, sound and silence exist at once, with the viewer becoming a witness to their coexistence."},
+AO:{ru:"Диптих исследует одновременность различных состояний и ракурсов. Бутон и раскрытый цветок, взгляд сбоку и сверху представлены не как последовательность изменений, а как сосуществующие проявления одной жизни.",en:"The diptych explores the simultaneity of different states and perspectives. A bud and an open flower, viewed from the side and from above, are presented not as a sequence of changes, but as coexisting manifestations of a single life."},
+WBL:{ru:"Серия исследует то, что в различных обстоятельствах жизни может стать для человека светом: знание, близость, игра, надежда или даже трудный опыт. Каждая картина предлагает свой ответ на этот вопрос, раскрывая свет не только как визуальное явление, но и как внутреннее переживание.",en:"The series explores what can become a source of light in different circumstances of life: knowledge, closeness, play, hope or even difficult experiences. Each painting offers its own answer to this question, revealing light not only as a visual phenomenon but also as an inner experience."},
+COS:{ru:"Диптих исследует два противоположных состояния, воплощённых в инопланетных образах. Спокойствие и целостность розовой композиции противопоставлены сложности и многосоставности голубой. Вместе они раскрывают многогранность существования.",en:"The diptych explores two opposing states embodied in extraterrestrial imagery. The tranquillity and unity of the pink composition contrast with the complexity and multiplicity of the blue one. Together, they reveal the multifaceted nature of existence."}};
+const WIT_POEM = {ru:"Птицы резко взмыли.\nЛепестки беззвучно оседают.\nВ одном взгляде.",en:"Birds suddenly take flight.\nPetals settle silently.\nIn a single glance."};
 const SORDER = ["UTC","FF","WBL","COS","AO","WIT"];            // порядок серий на главной и в фильтре
 const inS = (w,k) => w.s===k || (w.x||[]).includes(k);   // работа может входить в несколько серий (поле x)
 W.find(w=>w.t==="Hope").x = ["WBL"]; W.find(w=>w.t==="Zones of Contact").x = ["WBL"];
@@ -260,6 +267,8 @@ function renderHome(){
 }
 function renderCatalog(){
   $("#catTitle").textContent = S.series==="all" ? t("nav_catalog") : sn(S.series);
+  const d = S.series==="all" ? null : SDESC[S.series];
+  $("#catDesc").innerHTML = d ? `<p>${nb(d[S.lang])}</p>${S.series==="WIT"?`<pre>${WIT_POEM[S.lang]}</pre>`:""}` : "";
   const keys = SORDER;
   $("#fSeries").innerHTML = ["all",...keys].map(s=>`<button data-s="${s}" class="${S.series===s?"on":""}">${s==="all"?t("all"):sn(s)}<small>${s==="all"?W.length:W.filter(w=>inS(w,s)).length}</small></button>`).join("");
   const list = W.filter(w=>S.series==="all"||inS(w,S.series));
