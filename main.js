@@ -6,7 +6,7 @@ const W = [
  {"id": 2, "t": "Diagonal", "s": "", "y": 2026, "z": "100×40", "p": 2500, "m": "Acrylic on canvas", "a": 0.4, "src": "img/diagonal.jpg", "pr": 1},
  {"id": 3, "t": "Autumn", "s": "UTC", "y": 2025, "z": "80×80", "p": 2000, "m": "Gouache, tempera on canvas", "a": 0.9969, "src": "img/autumn.jpg"},
  {"id": 4, "t": "Point of Assembly", "s": "", "y": 2026, "z": "50×40", "p": 2000, "m": "Acrylic on canvas", "a": 1.2549, "src": "img/point_of_assembly.jpg", "pr": 1},
- {"id": 5, "t": "Who Am I?", "s": "WBL", "y": 2026, "z": "40×50", "p": 2000, "m": "Acrylic on canvas", "a": 1.25, "src": "img/who_am_i.jpg"},
+ {"id": 5, "t": "Who Am I?", "s": "WBL", "y": 2026, "z": "40×50", "p": 2000, "m": "Acrylic on canvas", "a": 1.25, "src": "img/who_am_i.jpg", "sold": 1},
  {"id": 6, "t": "Extraterrestrial 2", "s": "COS", "y": 2026, "z": "40×30", "p": 1700, "m": "Acrylic on canvas and cardboard", "a": 0.757, "src": "img/extraterrestrial_2.jpg"},
  {"id": 7, "t": "Extraterrestrial", "s": "COS", "y": 2026, "z": "40×30", "p": 1700, "m": "Acrylic on canvas and cardboard", "a": 0.7492, "src": "img/extraterrestrial.jpg"},
  {"id": 8, "t": "A Cloud in Trousers", "s": "", "y": 2026, "z": "30×20", "p": 1500, "m": "Acrylic on canvas and cardboard", "a": 0.6516, "src": "img/a_cloud_in_trousers.jpg", "pr": 1},
@@ -40,8 +40,8 @@ const W = [
 ];
 const HERO = [1,9,3,10,13,6];            // какие работы в hero-слайдере
 // ===== Подключение: заполнить перед запуском =====
-const FORM = {endpoint:"https://api.web3forms.com/submit", key:"", email:"dika.melodika@gmail.com"};   // Web3Forms: key — ключ доступа (создаётся на web3forms.com по почте Катарины); пока ключа нет, письмо открывается через почтовую программу
-const METRIKA_ID = null;                         // номер счётчика Яндекс Метрики; пока null — Метрика и баннер cookie отключены
+const FORM = {endpoint:"https://api.web3forms.com/submit", key:"69cab499-c8cf-46e1-9028-a6805188cd68", email:"dika.melodika@gmail.com"};   // Web3Forms: key — ключ доступа (создаётся на web3forms.com по почте Катарины); пока ключа нет, письмо открывается через почтовую программу
+const METRIKA_ID = 115113256;                         // номер счётчика Яндекс Метрики; пока null — Метрика и баннер cookie отключены
 const CONTACTS = {   // прямые ссылки для связи; пустые поля на сайте не показываются
   instagram:"https://www.instagram.com/katarinas_art_space/",
   whatsapp:"",   // номер в международном формате без + и пробелов, например "37120000000"
@@ -56,10 +56,11 @@ function msgLinks(text){
   return L;
 }
 const linksHtml = L => L.map(([n,u])=>u ? `<a href="${u}" target="_blank" rel="noopener">${n}</a>` : `<a href="#" data-soon="1">${n}</a>`).join(" · ");
-const footLinks = () => [["Instagram",CONTACTS.instagram],...msgLinks("")].map(([n,u])=>u ? `<a href="${u}" target="_blank" rel="noopener">${n}</a>` : `<a href="#" data-soon="1">${n}</a>`).join("")
-  + DOC_KEYS.map(k=>`<a href="#${k}">${FOOT_L[k][S.lang]}</a>`).join("")
+const footLinks = () => [["Instagram*",CONTACTS.instagram],...msgLinks("")].map(([n,u])=>u ? `<a href="${u}" target="_blank" rel="noopener">${n}</a>` : `<a href="#" data-soon="1">${n}</a>`).join("")
+  + ["privacy","cookies","terms"].map(k=>`<a href="#${k}">${FOOT_L[k][S.lang]}</a>`).join("")
   + `<button data-cookie${METRIKA_ID?"":" hidden"}>${t("cookie_set")}</button>`;
-function renderFooter(){ $("#footNav").innerHTML = footLinks(); $("#collabAlt").innerHTML = `${t("f_or")} ${linksHtml(msgLinks(""))}`; }
+const META_NOTE = {ru:"* Продукт компании Meta, которая признана экстремистской организацией в России", en:"* A product of Meta, which is recognised as an extremist organisation in Russia"};
+function renderFooter(){ $("#footNote").textContent = META_NOTE[S.lang]; $("#imprint").innerHTML = `© 2026 ${[LEGAL.name, LEGAL.status[S.lang], LEGAL.regNo && (S.lang==="ru"?"рег. №":"reg. no.")+" "+LEGAL.regNo, LEGAL.city[S.lang], LEGAL.country[S.lang]].filter(Boolean).join(" · ")} · <a href="mailto:${FORM.email}">${FORM.email}</a>`; $("#footNav").innerHTML = footLinks(); $("#collabAlt").innerHTML = `${t("f_or")} ${linksHtml(msgLinks(""))}`; }
 function toast(txt){ const d = document.createElement("div"); d.className = "toast"; d.textContent = txt; document.body.appendChild(d); setTimeout(()=>d.remove(),2600); }
 const RATE = {EUR:1,USD:1.08,RUB:100}; // курсы: обновляйте вручную или подтягивайте из API
 const EXH = [  // [название, тип, [место EN, место RU], год]
@@ -94,62 +95,75 @@ st:["Я исследую многогранность мира через иск
 "Мой визуальный язык движется между абстракцией, графикой и сюрреализмом. Я не привязана к одному стилю, материалу или технике. Каждая работа находит свою форму, а её смысл может возникнуть в процессе создания — или даже после его завершения.",
 "Личная мифология, воспоминания и воображаемые миры становятся отправными точками, а не готовыми сюжетами.",
 "Я принимаю трактовки, отличные от моей. Через опыт и ассоциации зрителя произведение обретает новые слои смысла. Зритель становится соавтором, а работа продолжает развиваться и после момента своего создания."]}};
-const LEGAL = {name:"Katarina Fainveits", address:"", reg:""};   // реквизиты владельца сайта: адрес, статус/номер регистрации (заполнить)
+const LEGAL = {                      // блок о владельце в подвале и в документах (пустые поля не показываются)
+  name:"Katarina Fainveits",
+  status:{en:"Private individual", ru:"Физическое лицо"},             // например {en:"Private individual", ru:"Физическое лицо"} или {en:"Self-employed (Pašnodarbinātais)", ru:"Самозанятая (pašnodarbinātais)"}
+  regNo:"",                          // регистрационный номер, если есть
+  city:{en:"Jūrmala", ru:"Юрмала"},               // город, например {en:"Riga", ru:"Рига"}
+  country:{en:"Latvia", ru:"Латвия"}
+};
+function ownerStr(L){ return [LEGAL.name, LEGAL.status[L], LEGAL.regNo && (L==="ru"?"рег. №":"reg. no.")+" "+LEGAL.regNo, LEGAL.city[L], LEGAL.country[L]].filter(Boolean).join(", "); }
 const DOC_KEYS = ["privacy","cookies","terms","consent","legal"];
 const DOC_T = {privacy:{en:"Privacy policy",ru:"Политика конфиденциальности"},cookies:{en:"Cookie policy",ru:"Политика использования cookie"},terms:{en:"Terms of use",ru:"Пользовательское соглашение"},consent:{en:"Consent to personal data processing",ru:"Согласие на обработку персональных данных"},legal:{en:"Legal notice",ru:"Правовая информация о владельце сайта"}};
 const FOOT_L = {privacy:{en:"Privacy policy",ru:"Конфиденциальность"},cookies:{en:"Cookie policy",ru:"Cookie"},terms:{en:"Terms of use",ru:"Условия"},consent:{en:"Data consent",ru:"Согласие на обработку"},legal:{en:"Legal notice",ru:"О владельце"}};
 // Юридические тексты — черновики по требованиям ЕС (GDPR, Латвия) и РФ (152-ФЗ); перед публикацией показать юристу
 const DOCS = {
 privacy:{en:[
-["Who is responsible","The controller of your personal data is {name}, an individual artist based in Latvia (address: {address}). Contact: {email}."],
-["What data we collect","Request form: your name, email address, message, and the title of the work or print format you ask about. Analytics (only if you accept): cookie identifiers, IP address, device, browser and pages visited, collected by Yandex Metrica. Your cookie choice is stored in your browser. We do not collect payment data: this site is not an online store."],
-["Why we use it and on what basis","To reply to your request and take steps at your request before a possible agreement (Art. 6(1)(b) GDPR), based on your consent (Art. 6(1)(a)). To understand how the site is used: only with your consent (Art. 6(1)(a)). You can withdraw consent at any time."],
-["Who receives it","Requests are delivered through the form service Web3Forms to the artist’s email (Gmail). If you accept analytics, Yandex receives the data described above. We do not sell your data."],
+["Who is responsible","The controller of your personal data is {owner}. Contact for legal enquiries and personal-data requests: {email}."],
+["What data we collect","Request form: your name, email address, message, and the title of the work or print format you ask about. If you write to us on Telegram, we see your Telegram name and messages. Analytics (only if you accept): cookie identifiers, IP address, device, browser and pages visited, collected by Yandex Metrica. Your cookie choice is stored in your browser. We do not collect payment data: this site is not an online store."],
+["Why we use it and on what basis","To process incoming requests, give feedback and take steps at your request before a possible agreement: based on your consent (Art. 6(1)(a) GDPR; Art. 9 of Russian Federal Law No. 152-FZ) and pre-contractual measures (Art. 6(1)(b)). To understand how the site is used: only with your consent (Art. 6(1)(a)). You can withdraw consent at any time."],
+["Who receives it","Requests are delivered through the form service Web3Forms to the artist’s email (Gmail, Google). The site is hosted by relaxdev (the hosting provider; server logs may include IP address and browser data). If you write on Telegram, Telegram processes your messages under its own policy. If you accept analytics, Yandex (Metrica) receives the data described above. We do not use Google Analytics and do not sell your data."],
 ["Transfers outside the EU/EEA","The form service and email provider may process data in the United States; Yandex may process data in the Russian Federation. These countries may not offer the same level of protection as the EU. Such transfers take place only with your explicit consent (Art. 49(1)(a) GDPR): by ticking the consent box when you send a request, or by pressing “Accept” for analytics."],
 ["How long we keep it","Requests are kept as long as needed to reply and for up to 12 months afterwards, longer only if an agreement follows and the law requires it. Analytics data is kept according to the settings of the Yandex Metrica counter."],
 ["Your rights","You can ask to access, correct, delete, restrict or receive your data, object to processing and withdraw consent at any time by writing to {email} or via “Cookie settings” in the footer. You can complain to the Data State Inspectorate of Latvia (Datu valsts inspekcija, dvi.gov.lv). If you are in Russia, you may also exercise your rights under Russian Federal Law No. 152-FZ and contact Roskomnadzor."],
+["How to make a request","Write to {email} to access, correct or delete your data, or to withdraw consent. We reply within 30 days (GDPR); for requests under Russian law, within 10 working days."],
 ["Children and changes","The site is not directed at children under 16. We may update this policy; the current version is always published here. Last updated: December 2026."]],
 ru:[
-["Кто отвечает за данные","Оператором ваших персональных данных является {name}, художница, проживающая в Латвии (адрес: {address}). Контакт: {email}."],
-["Какие данные мы собираем","Форма заявки: имя, адрес электронной почты, сообщение, название работы или формат репродукции, о которых вы спрашиваете. Аналитика (только с вашего согласия): идентификаторы cookie, IP-адрес, устройство, браузер и посещённые страницы — их собирает Яндекс Метрика. Ваш выбор по cookie хранится в вашем браузере. Платёжные данные мы не собираем: сайт не является интернет-магазином."],
-["Зачем и на каком основании","Чтобы ответить на вашу заявку и предпринять действия по вашему запросу до возможного заключения договора (ст. 6(1)(b) GDPR) — на основании вашего согласия (ст. 6(1)(a)). Чтобы понимать, как пользуются сайтом, — только с вашего согласия. Согласие можно отозвать в любой момент."],
-["Кто получает данные","Заявки доставляются через сервис форм Web3Forms на почту художницы (Gmail). Если вы принимаете аналитику, данные, перечисленные выше, получает Яндекс. Мы не продаём ваши данные."],
+["Кто отвечает за данные","Оператором ваших персональных данных является {owner}. Контакт для юридических обращений и запросов по персональным данным: {email}."],
+["Какие данные мы собираем","Форма заявки: имя, адрес электронной почты, сообщение, название работы или формат репродукции, о которых вы спрашиваете. Если вы пишете нам в Telegram, мы видим ваше имя в Telegram и сообщения. Аналитика (только с вашего согласия): идентификаторы cookie, IP-адрес, устройство, браузер и посещённые страницы — их собирает Яндекс Метрика. Ваш выбор по cookie хранится в вашем браузере. Платёжные данные мы не собираем: сайт не является интернет-магазином."],
+["Зачем и на каком основании","Чтобы обрабатывать входящие заявки, давать обратную связь и предпринимать действия по вашему запросу до возможного заключения договора: на основании вашего согласия (ст. 6(1)(a) GDPR; ст. 9 Федерального закона № 152-ФЗ) и преддоговорных мер (ст. 6(1)(b)). Чтобы понимать, как пользуются сайтом, — только с вашего согласия. Согласие можно отозвать в любой момент."],
+["Кто получает данные","Заявки доставляются через сервис форм Web3Forms на почту художницы (Gmail, Google). Сайт размещён на хостинге relaxdev (журналы сервера могут содержать IP-адрес и данные браузера). Если вы пишете в Telegram, ваши сообщения обрабатывает Telegram по своим правилам. Если вы принимаете аналитику, данные, перечисленные выше, получает Яндекс (Метрика). Мы не используем Google Analytics и не продаём ваши данные."],
 ["Передача за пределы ЕС/ЕЭП","Сервис форм и почтовый сервис могут обрабатывать данные в США, Яндекс — в Российской Федерации. В этих странах уровень защиты может отличаться от европейского. Передача происходит только с вашего явного согласия (ст. 49(1)(a) GDPR): когда вы отмечаете галочку согласия при отправке заявки или нажимаете «Принять» для аналитики."],
 ["Сколько хранятся данные","Заявки хранятся столько, сколько нужно для ответа, и до 12 месяцев после; дольше — только если заключён договор и этого требует закон. Данные аналитики хранятся по настройкам счётчика Яндекс Метрики."],
 ["Ваши права","Вы можете запросить доступ к данным, их исправление, удаление, ограничение обработки или перенос, возразить против обработки и в любой момент отозвать согласие — письмом на {email} или через «Настройки cookie» внизу сайта. Вы можете обратиться с жалобой в Государственную инспекцию данных Латвии (Datu valsts inspekcija, dvi.gov.lv). Если вы находитесь в России, вы также вправе реализовать свои права по Федеральному закону № 152-ФЗ и обратиться в Роскомнадзор."],
+["Как направить запрос","Напишите на {email}, чтобы получить доступ к данным, исправить или удалить их, либо отозвать согласие. Мы отвечаем в течение 30 дней (GDPR); на запросы по российскому закону — в течение 10 рабочих дней."],
 ["Дети и изменения","Сайт не предназначен для детей младше 16 лет. Мы можем обновлять политику; действующая версия всегда опубликована здесь. Дата последнего обновления: декабрь 2026."]]},
 cookies:{en:[
+["What cookies are","Cookies are small text files that a website stores on your device. They help a site work, remember your choice and — with your consent — measure how it is used."],
 ["What we use","This site uses very few cookies. We do not use advertising or social-media cookies."],
 ["Strictly necessary","Your cookie choice is stored in your browser’s local storage (key: “consent”). It does not need consent."],
-["Analytics (only after “Accept”)","Yandex Metrica sets cookies such as _ym_uid, _ym_d and _ym_isad (and may set others) to recognise a visitor, count visits and see how pages are used. They typically last up to one year."],
+["Analytics (only after “Accept”)","Yandex Metrica sets cookies such as _ym_uid, _ym_d and _ym_isad (and may set others) to recognise a visitor, count visits and see how pages are used. They typically last up to one year (persistent cookies); session cookies are deleted when you close the browser."],
 ["Managing your choice","Use “Cookie settings” in the footer (shown when analytics is enabled) to accept or decline, or delete cookies in your browser settings. Declining does not limit access to the site."],
-["Third-party links","Links to Instagram, Telegram and other services leave this site; their own policies apply."]],
+["Third-party links","Links to Instagram*, Telegram and other services leave this site; their own policies apply."]],
 ru:[
+["Что такое cookie","Cookie — небольшие текстовые файлы, которые сайт сохраняет на вашем устройстве. Они помогают сайту работать, запоминают ваш выбор и — с вашего согласия — позволяют измерять, как сайтом пользуются."],
 ["Что мы используем","На сайте используется минимум cookie. Рекламные cookie и cookie социальных сетей мы не используем."],
 ["Строго необходимые","Ваш выбор по cookie хранится в локальном хранилище браузера (ключ «consent»). Для этого согласие не требуется."],
-["Аналитика (только после «Принять»)","Яндекс Метрика устанавливает cookie, такие как _ym_uid, _ym_d и _ym_isad (возможны и другие), чтобы распознавать посетителя, считать визиты и понимать, как используются страницы. Обычно они хранятся до одного года."],
+["Аналитика (только после «Принять»)","Яндекс Метрика устанавливает cookie, такие как _ym_uid, _ym_d и _ym_isad (возможны и другие), чтобы распознавать посетителя, считать визиты и понимать, как используются страницы. Обычно они хранятся до одного года (постоянные cookie); сессионные cookie удаляются при закрытии браузера."],
 ["Как управлять выбором","Нажмите «Настройки cookie» внизу сайта (появляется, когда включена аналитика), чтобы принять или отклонить, либо удалите cookie в настройках браузера. Отказ не ограничивает доступ к сайту."],
-["Ссылки на сторонние сервисы","Ссылки на Instagram, Telegram и другие сервисы ведут за пределы сайта; там действуют их собственные правила."]]},
+["Ссылки на сторонние сервисы","Ссылки на Instagram*, Telegram и другие сервисы ведут за пределы сайта; там действуют их собственные правила."]]},
 terms:{en:[
 ["Acceptance","By using this website you agree to these terms. If you do not agree, please do not use the site."],
 ["What this site is","This is the portfolio website of the artist {name}. It is not an online store. Prices marked “from” are indicative; purchase of originals, prints and products, production and collaboration are agreed individually and directly with the artist. Information on the site is not a binding offer."],
 ["Availability and changes","Availability of works, prices, formats and products may change without notice. Photos of products show possible uses of the artist’s images and are not a range of goods in stock."],
 ["Copyright","All artworks, images, texts and design on this site are protected by copyright and belong to {name} unless stated otherwise. Copying, downloading, republishing, printing on products or any commercial use without the artist’s written permission is prohibited. Images are shown in reduced resolution."],
+["User conduct","You agree not to send spam or abusive messages through the forms, attempt to break, overload or gain unauthorised access to the site, scrape it automatically, or submit false or someone else’s data."],
 ["Requests and communication","Information you send through the form or messengers is used to reply to you, in accordance with the Privacy policy."],
-["Liability","The site is provided “as is”. We do our best to keep information accurate but do not guarantee it is free from errors or interruptions. This does not limit rights you have under mandatory consumer law."],
-["Governing law","These terms are governed by the law of the Republic of Latvia. Mandatory consumer rights of your country of residence are not affected."],
+["Liability","The site is provided “as is”. We do our best to keep information accurate but do not guarantee it is free from errors or interruptions. The owner does not guarantee uninterrupted operation 24/7 and is not responsible for the content of third-party websites linked from this site. This does not limit rights you have under mandatory consumer law."],
+["Claims and governing law","Please send any claim to {email}; we will reply within 30 days and try to settle it before any legal action. These terms are governed by the law of the Republic of Latvia and applicable EU law. Mandatory consumer rights of your country of residence are not affected."],
 ["Changes and contact","We may update these terms; the current version is published here. Questions: {email}. Last updated: December 2026."]],
 ru:[
 ["Принятие условий","Используя этот сайт, вы соглашаетесь с настоящими условиями. Если вы не согласны, пожалуйста, не пользуйтесь сайтом."],
 ["Что это за сайт","Это сайт-портфолио художницы {name}. Он не является интернет-магазином. Цены с пометкой «от» ориентировочные; приобретение оригиналов, репродукций и продукции, изготовление и сотрудничество согласуются индивидуально и напрямую с художницей. Информация на сайте не является публичной офертой."],
 ["Наличие и изменения","Наличие работ, цены, форматы и продукция могут меняться без уведомления. Фотографии продукции показывают возможности применения авторских изображений и не являются ассортиментом товаров в наличии."],
 ["Авторские права","Все произведения, изображения, тексты и оформление сайта охраняются авторским правом и принадлежат {name}, если не указано иное. Копирование, скачивание, повторная публикация, нанесение на продукцию и любое коммерческое использование без письменного разрешения художницы запрещены. Изображения показаны в сниженном разрешении."],
+["Правила поведения","Вы обязуетесь не отправлять спам и оскорбительные сообщения через формы, не пытаться взломать сайт, перегрузить его или получить несанкционированный доступ, не проводить автоматический сбор данных с сайта, не передавать ложные или чужие данные."],
 ["Заявки и общение","Информация, которую вы отправляете через форму или мессенджеры, используется для ответа вам в соответствии с Политикой конфиденциальности."],
-["Ответственность","Сайт предоставляется «как есть». Мы стараемся поддерживать информацию точной, но не гарантируем отсутствия ошибок и перерывов в работе. Это не ограничивает права, которые вам даёт обязательное законодательство о защите потребителей."],
-["Применимое право","К настоящим условиям применяется право Латвийской Республики. Обязательные права потребителя по законодательству страны вашего проживания сохраняются."],
+["Ответственность","Сайт предоставляется «как есть». Мы стараемся поддерживать информацию точной, но не гарантируем отсутствия ошибок и перерывов в работе. Владелец не гарантирует бесперебойную работу сайта 24/7 и не отвечает за содержание сторонних сайтов, на которые ведут ссылки. Это не ограничивает права, которые вам даёт обязательное законодательство о защите потребителей."],
+["Претензии и применимое право","Направляйте претензии на {email}: мы ответим в течение 30 дней и постараемся урегулировать спор до обращения в суд. К настоящим условиям применяется право Латвийской Республики и применимое право ЕС. Обязательные права потребителя по законодательству страны вашего проживания сохраняются."],
 ["Изменения и контакт","Мы можем обновлять условия; действующая версия публикуется здесь. Вопросы: {email}. Дата последнего обновления: декабрь 2026."]]},
 consent:{en:[
-["Controller","{name}, based in Latvia, address: {address}, email: {email} (the “Controller”)."],
+["Controller","{name}, based in Latvia, email: {email} (the “Controller”)."],
 ["Purposes","Replying to my request sent through the website; communication about purchase of works, prints, production and collaboration."],
 ["Data","Name, email address, message text, title of the work and print format I specify, and any contact details I add voluntarily."],
 ["Actions","Collection, recording, storage, use, transfer to service providers (form service Web3Forms, email provider Gmail), deletion. Processing may be automated."],
@@ -157,7 +171,7 @@ consent:{en:[
 ["Duration and withdrawal","This consent is valid until the purposes are achieved, but no longer than 12 months from my request, or until I withdraw it. I can withdraw consent at any time by writing to {email}."],
 ["Confirmation","By ticking the box in the request form I give this consent freely, knowingly and for the purposes above. See also the Privacy policy."]],
 ru:[
-["Оператор","{name}, Латвия, адрес: {address}, email: {email} (далее — Оператор)."],
+["Оператор","{name}, Латвия, email: {email} (далее — Оператор)."],
 ["Цели обработки","Ответ на мою заявку, направленную через сайт; связь по вопросам приобретения работ, репродукций, изготовления продукции и сотрудничества."],
 ["Перечень данных","Имя, адрес электронной почты, текст сообщения, название работы и формат репродукции, которые я указываю, а также контактные данные, добавленные мной добровольно."],
 ["Действия с данными","Сбор, запись, хранение, использование, передача (предоставление доступа) исполнителям — сервису форм Web3Forms и почтовому сервису Gmail, удаление. Обработка может осуществляться с использованием средств автоматизации."],
@@ -165,21 +179,21 @@ ru:[
 ["Срок действия и отзыв","Согласие действует до достижения целей обработки, но не более 12 месяцев с момента моей заявки, либо до его отзыва. Отозвать согласие я могу в любой момент, направив письмо на {email}."],
 ["Подтверждение","Отмечая галочку в форме заявки, я даю настоящее согласие свободно, своей волей и в своём интересе. См. также Политику конфиденциальности."]]},
 legal:{en:[
-["Website operator","{name}, individual artist. Country: Latvia. Address: {address}. Registration / status: {reg}."],
-["Contact","Email: {email}. Instagram: instagram.com/katarinas_art_space."],
+["Website operator","{name}, individual artist. Country: Latvia."],
+["Website and contact","katarinas.gallery. Email: {email}. Instagram*: instagram.com/katarinas_art_space. Telegram: t.me/KatarinaFainveits."],
 ["Copyright","© 2026 {name}. All rights reserved."],
 ["Supervisory authority","Data State Inspectorate of Latvia (Datu valsts inspekcija), dvi.gov.lv."]],
 ru:[
-["Владелец сайта","{name}, художница. Страна: Латвия. Адрес: {address}. Регистрация / статус: {reg}."],
-["Контакты","Email: {email}. Instagram: instagram.com/katarinas_art_space."],
+["Владелец сайта","{name}, художница. Страна: Латвия."],
+["Сайт и контакты","katarinas.gallery. Email: {email}. Instagram*: instagram.com/katarinas_art_space. Telegram: t.me/KatarinaFainveits."],
 ["Авторские права","© 2026 {name}. Все права защищены."],
 ["Надзорный орган","Государственная инспекция данных Латвии (Datu valsts inspekcija), dvi.gov.lv."]]}
 };
 function renderDoc(){
   const k = location.hash.slice(1); if(!DOC_KEYS.includes(k)) return;
-  const L = S.lang, ph = L==="ru" ? ["[адрес]","[данные]"] : ["[address]","[details]"];
+  const L = S.lang;
   $("#docTitle").textContent = nb(DOC_T[k][L]);
-  $("#docText").innerHTML = DOCS[k][L].map(([h,p])=>`<h3>${h}</h3><p>${nb(p.replace(/\{name\}/g,LEGAL.name).replace(/\{email\}/g,FORM.email).replace(/\{address\}/g,LEGAL.address||ph[0]).replace(/\{reg\}/g,LEGAL.reg||ph[1]))}</p>`).join("");
+  $("#docText").innerHTML = DOCS[k][L].map(([h,p])=>`<h3>${h}</h3><p>${nb(p.replace(/\{owner\}/g,ownerStr(L)).replace(/\{name\}/g,LEGAL.name).replace(/\{email\}/g,FORM.email))}</p>`).join("");
 }
 function renderAbout(){
   const L = S.lang, p = a => a.map(x=>`<p>${nb(x)}</p>`).join("");
@@ -194,7 +208,7 @@ manifest:"Я не даю готовых ответов. Я создаю прос
 s1:"Серия о том, как условия формируют форму — и что остаётся, когда условия меняются.",s2:"Форма, которая следует за идеей: каждая работа находит свою.",
 quote:"Я не привязана к одному стилю, потому что сама идея диктует мне форму.",more:"Узнать больше",
 t1:"Репродукции и продукты",t1d:"Репродукции и вещи с авторскими изображениями.",t2:"Создать проект",t2d:"Для дизайнеров интерьера, галерей, производителей и магазинов.",
-sorted:"Сортировка: от дорогих к дешёвым",all:"Все",from:"От",cookies_t:"Политика использования cookie",soon_link:"Прямая ссылка скоро появится.",f_h_inq:"Заявка на оригинал",f_h_print:"Заявка на репродукцию",f_h_write:"Написать художнице",f_sub:"Катарина ответит на указанную почту.",f_or:"Или напишите напрямую:",f_name:"Имя",f_email:"Email",f_msg:"Сообщение (необязательно)",f_consent:"Даю согласие на обработку персональных данных для ответа на мою заявку.",f_send:"Отправить",f_ok_h:"Спасибо!",f_ok_p:"Заявка отправлена. Катарина ответит на указанную вами почту.",f_err_req:"Укажите имя и email и отметьте согласие.",f_err_send:"Не удалось отправить. Попробуйте ещё раз позже.",f_nocfg:"Форма ещё не подключена к почте (тестовый режим).",privacy:"Политика конфиденциальности",cookie_set:"Настройки cookie",foot_loc:"Живёт и работает в Латвии",ck_p:"Мы используем Яндекс Метрику, чтобы понимать, как пользуются сайтом. Она ставит cookie и передаёт обезличенные данные Яндексу — только с вашего согласия.",ck_yes:"Принять",ck_no:"Отклонить",orig:"Оригинал",print:"Репродукция",no_print_short:"Для этой работы недоступна",on_request:"Цена по запросу",offer_note:"Основная цена — цена оригинала. Стоимость репродукции зависит от формата и материала.",view_series:"Вся серия",na_sec:"Недоступные работы",band_h:"Не только оригиналы",band_p:"Репродукции на бумаге и холсте — и авторские изображения на открытках, плитке, сумках и других вещах.",band_cta:"Репродукции и продукты",soon_h:"Скоро",soon_p:"Эта функция в разработке. Совсем скоро здесь можно будет оформить заказ.",works:"работ",see_all:"Смотреть все в каталоге",inquire:"Узнать о работе",upto:"До",avail:"Доступна",sold:"Недоступна",Sold:"Недоступна",order:"Заказать репродукцию",
+sorted:"Сортировка: от дорогих к дешёвым",all:"Все",from:"От",cookies_t:"Политика использования cookie",soon_link:"Прямая ссылка скоро появится.",f_h_inq:"Заявка на оригинал",f_h_print:"Заявка на репродукцию",f_h_write:"Написать художнице",f_sub:"Катарина ответит на указанную почту.",f_or:"Или напишите напрямую:",f_name:"Имя",f_email:"Email",f_msg:"Сообщение (необязательно)",f_consent:"Я согласен(на) на обработку персональных данных в соответствии с",policy_in:"Политикой конфиденциальности",f_send:"Отправить",f_ok_h:"Спасибо!",f_ok_p:"Заявка отправлена. Катарина ответит на указанную вами почту.",f_err_req:"Укажите имя и email и отметьте согласие.",f_err_send:"Не удалось отправить. Попробуйте ещё раз позже.",f_nocfg:"Форма ещё не подключена к почте (тестовый режим).",privacy:"Политика конфиденциальности",cookie_set:"Настройки cookie",foot_loc:"Живёт и работает в Латвии",ck_p:"Мы используем Яндекс Метрику, чтобы понимать, как пользуются сайтом. Она ставит cookie и передаёт обезличенные данные Яндексу — только с вашего согласия.",ck_yes:"Принять все",ck_no:"Отклонить",orig:"Оригинал",print:"Репродукция",no_print_short:"Для этой работы недоступна",on_request:"Цена по запросу",offer_note:"Основная цена — цена оригинала. Стоимость репродукции зависит от формата и материала.",view_series:"Вся серия",na_sec:"Недоступные работы",band_h:"Не только оригиналы",band_p:"Репродукции на бумаге и холсте — и авторские изображения на открытках, плитке, сумках и других вещах.",band_cta:"Репродукции и продукты",soon_h:"Скоро",soon_p:"Эта функция в разработке. Совсем скоро здесь можно будет оформить заказ.",works:"работ",see_all:"Смотреть все в каталоге",inquire:"Узнать о работе",upto:"До",avail:"Доступна",sold:"Недоступна",Sold:"Недоступна",order:"Заказать репродукцию",
 st_h:"Заявление художницы",st_p1:"Работаю на стыке абстракции, графики и цифрового искусства.",st_p2:"Я не даю готовых ответов — я создаю пространство, где зритель находит свои собственные истории и становится соавтором.",
 bio_h:"Биография",bio:"Катарина — художница-исследовательница. Здесь будет короткая биография: где училась, как пришла в искусство, с чем работает.",ex_h:"Проекты и выставки",
 b2c_h:"Стать соавтором",b2c_p:"Выберите оригинал из каталога или закажите репродукцию — история работы продолжится у вас.",b2b_h:"Создать проект",b2b_p:"Работаю с дизайнерами интерьера и галереями: подбор работ, коммисии, серии под пространство.",
@@ -204,7 +218,7 @@ manifest:"I don’t give ready answers. I create a space where you become a co-a
 s1:"A series about how conditions shape form — and what remains when conditions change.",s2:"Form that follows the idea: each work finds its own shape.",
 quote:"I'm not tied to one style, because the idea itself dictates the form to me.",more:"Learn more",
 t1:"Prints & Products",t1d:"Art prints and everyday things with the artist’s images.",t2:"Create a project",t2d:"For interior designers, galleries, manufacturers and shops.",
-sorted:"Sorted: high to low price",all:"All",from:"From",cookies_t:"Cookie policy",soon_link:"The direct link will appear soon.",f_h_inq:"Request about the original",f_h_print:"Print request",f_h_write:"Write to the artist",f_sub:"Katarina will reply to the email you provide.",f_or:"Or message directly:",f_name:"Name",f_email:"Email",f_msg:"Message (optional)",f_consent:"I agree to my personal data being processed to reply to my request.",f_send:"Send",f_ok_h:"Thank you!",f_ok_p:"Your request has been sent. Katarina will reply to the email you provided.",f_err_req:"Please enter your name and email and tick the consent box.",f_err_send:"Couldn’t send. Please try again later.",f_nocfg:"The form isn’t connected to email yet (test mode).",privacy:"Privacy policy",cookie_set:"Cookie settings",foot_loc:"Based in Latvia",ck_p:"We use Yandex Metrica to understand how the site is used. It sets cookies and sends anonymised data to Yandex — only with your consent.",ck_yes:"Accept",ck_no:"Decline",orig:"Original",print:"Print",no_print_short:"Not available for this work",on_request:"Price on request",offer_note:"The main price is the price of the original. Print prices depend on format and material.",view_series:"View series",na_sec:"Not available",band_h:"Not only originals",band_p:"Art prints on paper and canvas — and the artist’s images on postcards, tiles, bags and more.",band_cta:"Prints & Products",soon_h:"Coming soon",soon_p:"This feature is on its way. Very soon you’ll be able to place an order here.",works:"works",see_all:"See them all in the catalog",inquire:"Inquire about this work",upto:"Up to",avail:"Available",sold:"Not available",Sold:"Not available",order:"Order a print",
+sorted:"Sorted: high to low price",all:"All",from:"From",cookies_t:"Cookie policy",soon_link:"The direct link will appear soon.",f_h_inq:"Request about the original",f_h_print:"Print request",f_h_write:"Write to the artist",f_sub:"Katarina will reply to the email you provide.",f_or:"Or message directly:",f_name:"Name",f_email:"Email",f_msg:"Message (optional)",f_consent:"I agree to the processing of my personal data in accordance with the",policy_in:"Privacy Policy",f_send:"Send",f_ok_h:"Thank you!",f_ok_p:"Your request has been sent. Katarina will reply to the email you provided.",f_err_req:"Please enter your name and email and tick the consent box.",f_err_send:"Couldn’t send. Please try again later.",f_nocfg:"The form isn’t connected to email yet (test mode).",privacy:"Privacy policy",cookie_set:"Cookie settings",foot_loc:"Based in Latvia",ck_p:"We use Yandex Metrica to understand how the site is used. It sets cookies and sends anonymised data to Yandex — only with your consent.",ck_yes:"Accept all",ck_no:"Reject non-essential",orig:"Original",print:"Print",no_print_short:"Not available for this work",on_request:"Price on request",offer_note:"The main price is the price of the original. Print prices depend on format and material.",view_series:"View series",na_sec:"Not available",band_h:"Not only originals",band_p:"Art prints on paper and canvas — and the artist’s images on postcards, tiles, bags and more.",band_cta:"Prints & Products",soon_h:"Coming soon",soon_p:"This feature is on its way. Very soon you’ll be able to place an order here.",works:"works",see_all:"See them all in the catalog",inquire:"Inquire about this work",upto:"Up to",avail:"Available",sold:"Not available",Sold:"Not available",order:"Order a print",
 st_h:"Artist Statement",st_p1:"I work between abstraction, graphics and digital art.",st_p2:"I don’t give ready answers — I create a space where the viewer finds their own stories and becomes a co-author.",
 bio_h:"Biography",bio:"Katarina is a research-based artist. A short biography goes here: education, path into art, practice.",ex_h:"Projects & Exhibitions",
 b2c_h:"Become a co-author",b2c_p:"Choose an original from the catalogue or order a reproduction — the story of the work continues with you.",b2b_h:"Create a project",b2b_p:"I work with interior designers and galleries: curated selections, commissions, series for a space.",
@@ -263,7 +277,7 @@ const med = w => S.lang==="ru" ? MR[w.m] : w.m;
 function renderHome(){
   $("#seriesList").innerHTML = SORDER.map(k=>{ const ws = W.filter(w=>inS(w,k));
     if(!ws.some(w=>!w.sold)) return "";   // серии, где все работы проданы, на главной не показываем (в каталоге остаются)
-    return `<section class="series" id="series-${k}"><div class="shead"><div class="txt"><h2>${nb(sn(k))}</h2><p class="cnt">${ws.length} ${t("works")}</p></div><a class="arrowbtn" href="#catalog" data-series="${k}" aria-label="${sn(k)}">${t("view_series")} →</a></div><div class="tw"><div class="track">${ws.map(card).join("")}</div>${TNAV}</div></section>`; }).join("");
+    return `<section class="series" id="series-${k}"><div class="shead"><div class="txt"><h2>${nb(sn(k))}</h2><p class="sd">${nb(SDESC[k][S.lang])}</p><p class="cnt">${ws.length} ${t("works")}</p></div><a class="arrowbtn" href="#catalog" data-series="${k}" aria-label="${sn(k)}">${t("view_series")} →</a></div><div class="tw"><div class="track">${ws.map(card).join("")}</div>${TNAV}</div></section>`; }).join("");
 }
 function renderCatalog(){
   $("#catTitle").textContent = S.series==="all" ? t("nav_catalog") : sn(S.series);
@@ -360,7 +374,7 @@ function openFormFor(kind){
     <label>${t("f_email")}<input type="email" name="email" autocomplete="email" required></label>
     <label>${t("f_msg")}<textarea name="message" rows="4"></textarea></label>
     <input type="text" name="_gotcha" class="hp-f" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <label class="chk"><input type="checkbox" name="consent"><span>${t("f_consent")} <a href="#consent" data-close>${FOOT_L.consent[S.lang]}</a>, <a href="#privacy" data-close>${FOOT_L.privacy[S.lang]}</a></span></label>
+    <label class="chk"><input type="checkbox" name="consent"><span>${t("f_consent")} <a href="#privacy" data-close>${t("policy_in")}</a>. <a href="#consent" data-close>${FOOT_L.consent[S.lang]}</a></span></label>
     <button class="btn" type="submit">${t("f_send")}</button>
     <p class="ferr" role="alert" hidden></p>
   </form><p class="alt">${t("f_or")} ${linksHtml(alt)}</p>`);
@@ -371,7 +385,7 @@ document.addEventListener("submit", async e=>{
   if(d._gotcha) return;                                                   // защита от спама
   if(!d.name.trim() || !/^\S+@\S+\.\S+$/.test(d.email) || !d.consent){ err.textContent = t("f_err_req"); err.hidden = false; return; }
   const r = S.req, subject = r.topic==="inq" ? `Inquiry: ${r.work}` : r.topic==="print" ? `Print: ${r.work} — ${r.fmt}` : "Message from the website";
-  const body = {subject, name:d.name, email:d.email, message:d.message||"", work:r.work, format:r.fmt, lang:S.lang};
+  const body = {subject, name:d.name, email:d.email, message:d.message||"(no message)", work:r.work, format:r.fmt, lang:S.lang};
   const ok = () => modal(`<h3>${t("f_ok_h")}</h3><p>${t("f_ok_p")}</p>`);
   btn.disabled = true;
   try{
