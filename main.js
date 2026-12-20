@@ -97,12 +97,13 @@ st:["Я исследую многогранность мира через иск
 "Я принимаю трактовки, отличные от моей. Через опыт и ассоциации зрителя произведение обретает новые слои смысла. Зритель становится соавтором, а работа продолжает развиваться и после момента своего создания."]}};
 const LEGAL = {                      // блок о владельце в подвале и в документах (пустые поля не показываются)
   name:"Katarina Fainveits",
-  status:{en:"Private individual", ru:"Физическое лицо"},             // например {en:"Private individual", ru:"Физическое лицо"} или {en:"Self-employed (Pašnodarbinātais)", ru:"Самозанятая (pašnodarbinātais)"}
-  regNo:"",                          // регистрационный номер, если есть
+  status:{en:"Self-employed (pašnodarbināta persona)", ru:"Самозанятая (pašnodarbināta persona)"},          // коротко — для подвала
+  statusFull:{en:"self-employed person (pašnodarbināta persona; saimnieciskās darbības veicējs)", ru:"самозанятое лицо (pašnodarbināta persona; saimnieciskās darbības veicējs)"},   // полностью — для документов             // например {en:"Private individual", ru:"Физическое лицо"} или {en:"Self-employed (Pašnodarbinātais)", ru:"Самозанятая (pašnodarbinātais)"}
+  regNo:"325466-83576",                          // регистрационный номер, если есть
   city:{en:"Jūrmala", ru:"Юрмала"},               // город, например {en:"Riga", ru:"Рига"}
   country:{en:"Latvia", ru:"Латвия"}
 };
-function ownerStr(L){ return [LEGAL.name, LEGAL.status[L], LEGAL.regNo && (L==="ru"?"рег. №":"reg. no.")+" "+LEGAL.regNo, LEGAL.city[L], LEGAL.country[L]].filter(Boolean).join(", "); }
+function ownerStr(L){ return [LEGAL.name, LEGAL.statusFull[L], LEGAL.regNo && (L==="ru"?"рег. №":"reg. no.")+" "+LEGAL.regNo, LEGAL.city[L], LEGAL.country[L]].filter(Boolean).join(", "); }
 const DOC_KEYS = ["privacy","cookies","terms","consent","legal"];
 const DOC_T = {privacy:{en:"Privacy policy",ru:"Политика конфиденциальности"},cookies:{en:"Cookie policy",ru:"Политика использования cookie"},terms:{en:"Terms of use",ru:"Пользовательское соглашение"},consent:{en:"Consent to personal data processing",ru:"Согласие на обработку персональных данных"},legal:{en:"Legal notice",ru:"Правовая информация о владельце сайта"}};
 const FOOT_L = {privacy:{en:"Privacy policy",ru:"Конфиденциальность"},cookies:{en:"Cookie policy",ru:"Cookie"},terms:{en:"Terms of use",ru:"Условия"},consent:{en:"Data consent",ru:"Согласие на обработку"},legal:{en:"Legal notice",ru:"О владельце"}};
